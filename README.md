@@ -2,7 +2,7 @@
 
 An independent strategic product memo on AI platform strategy in fintech, using Plaid as a case study.
 
-**Live site:** `https://vaibhavgedigeri.github.io/plaid-aifoundation-memo/` *(active once GitHub Pages is enabled — see below)*
+**Live site:** `https://vaibhavgedigeri.github.io/plaid-aifoundation-memo/`
 
 ---
 
@@ -20,10 +20,6 @@ plaid_memo_full.html    → full memo, seven sections
 README.md               → this file
 ```
 
-## Why this exists
-
-Written following a conversation with Plaid about a Staff Product Manager, AI Foundations role. It's offered here as a case study in platform thinking, not as an official Plaid document.
-
 ## A note on sourcing
 
 Every specific claim about Plaid, its competitors, and the regulatory landscape is drawn from public sources current as of August 2026, primarily company blogs, press coverage, and regulatory filings, cited in prose throughout rather than footnoted. Figures attributed to a company (Plaid's own model performance numbers, for example) are that company's reported figures, not independently audited.
@@ -38,9 +34,3 @@ Vaibhav Gedigeri
 [LinkedIn](https://www.linkedin.com/in/vaibhavgedigeri) · vaig279@gmail.com
 
 ---
-
-### Deployment
-
-1. Upload `index.html`, `plaid_memo_full.html`, and this `README.md` to the repo root.
-2. Settings → Pages → Deploy from branch → `main` → `/ (root)` → Save.
-3. Wait ~60 seconds, then visit the Pages URL shown in Settings.
