@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Harness Gap: A Plaid AI Strategy Memo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent:     #0A85EA;
+  --accent-dim: #0868B8;
+  --ink:        #00121c;
+  --ink2:       #012E37;
+  --paper:      #f7f4ef;
+  --rule:       rgba(255,255,255,0.09);
+  --muted:      #6b6b6b;
+  --light:      #e8e4dc;
+  --coral:      #e05a3a;
+  --gold:       #c9a84c;
+  --steady:     #7a8a94;
+  --serif:      'DM Serif Display', Georgia, serif;
+  --sans:       'Instrument Sans', system-ui, sans-serif;
+  --mono:       'DM Mono', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+a { color: inherit; }
+
+/* ---------- Reveal ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ---------- Header ---------- */
+header { padding: 72px 0 48px; border-bottom: 1px solid var(--rule); }
+.pub-label {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 28px;
+}
+h1.headline {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 5.2vw, 56px);
+  line-height: 1.14; max-width: 1000px; margin-bottom: 32px;
+}
+h1.headline .line-one { white-space: nowrap; }
+h1.headline em { color: var(--accent); font-style: normal; }
+@media (max-width: 640px) {
+  h1.headline .line-one { white-space: normal; }
+}
+.header-meta {
+  display: flex; gap: 32px; flex-wrap: wrap;
+  font-family: var(--mono); font-size: 13px; color: var(--muted);
+}
+.header-meta span { color: var(--light); }
+
+/* ---------- Thesis strip ---------- */
+.thesis-strip { background: var(--accent); color: var(--ink); padding: 44px 0; }
+.thesis-inner { display: flex; gap: 40px; align-items: flex-start; }
+.thesis-label {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+  white-space: nowrap; padding-top: 6px; opacity: 0.75; font-weight: 600;
+}
+.thesis-sentence { font-family: var(--serif); font-size: clamp(20px, 2.6vw, 28px); line-height: 1.35; max-width: 880px; }
+
+/* ---------- Metrics row ---------- */
+.metrics-section { padding: 64px 0 40px; }
+.row-label { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 24px; max-width: 640px; }
+.metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.metric-card { background: var(--ink2); border: 1px solid var(--rule); border-radius: 4px; padding: 28px 24px; }
+.metric-num { font-family: var(--mono); font-size: 42px; color: var(--accent); font-weight: 500; line-height: 1; margin-bottom: 14px; }
+.metric-desc-label { font-family: var(--sans); font-weight: 600; font-size: 15px; color: var(--light); margin-bottom: 10px; }
+.metric-sowhat { font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+/* ---------- Body grid ---------- */
+.body-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; padding: 56px 0; border-top: 1px solid var(--rule); }
+.panel-title { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+
+/* Threat table */
+.threat-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.threat-table th { text-align: left; font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 0 10px 12px; border-bottom: 1px solid var(--rule); font-weight: 500; }
+.threat-table td { padding: 16px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.threat-table .co { font-weight: 600; color: var(--light); font-size: 15px; }
+.threat-table .risk { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.urg-cell { display: flex; align-items: center; gap: 8px; }
+.urg-label { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+/* Rollup panel */
+.rollup-panel { margin-top: 36px; }
+.rollup-intro { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+.rollup-so-what { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.rollup-so-what strong { color: var(--light); }
+
+/* Framework 2x2 */
+.pillar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 40px; }
+.pillar-card { background: var(--ink2); border: 1px solid var(--rule); border-radius: 4px; padding: 18px; }
+.pillar-num { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-bottom: 8px; }
+.pillar-icon { margin-bottom: 10px; }
+.pillar-title { font-weight: 600; font-size: 14.5px; color: var(--light); margin-bottom: 6px; }
+.pillar-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* Strategic imperatives */
+.imperative-row { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.imperative-row:last-child { border-bottom: 1px solid var(--rule); }
+.imp-icon { flex-shrink: 0; margin-top: 2px; }
+.imp-tag { font-family: var(--mono); font-size: 10.5px; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 4px; }
+.imp-title { font-weight: 600; font-size: 14.5px; color: var(--light); margin-bottom: 4px; }
+.imp-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* ---------- Horizons ---------- */
+.horizons-section { padding: 64px 0; border-top: 1px solid var(--rule); }
+.horizons-eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+.horizons-title { font-family: var(--serif); font-size: clamp(20px, 2.6vw, 30px); margin-bottom: 36px; max-width: 900px; white-space: nowrap; }
+@media (max-width: 640px) { .horizons-title { white-space: normal; } }
+.horizons-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.h-card { background: var(--ink2); border: 1px solid var(--rule); border-radius: 4px; padding: 20px 16px; position: relative; overflow: hidden; transition: border-color 0.2s; }
+.h-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+.h-card:hover::before { transform: scaleX(1); }
+.h-num { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+.h-emoji { font-size: 22px; margin-bottom: 12px; display: block; }
+.h-title { font-weight: 600; font-size: 13.5px; color: var(--light); margin-bottom: 8px; line-height: 1.3; }
+.h-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--rule); padding: 56px 0 72px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+.footer-left p { font-size: 14px; color: var(--muted); max-width: 460px; line-height: 1.6; }
+.footer-left .closing { color: var(--light); font-family: var(--serif); font-size: 18px; margin-bottom: 14px; font-style: italic; }
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--ink);
+  font-family: var(--sans); font-weight: 600; font-size: 15px; padding: 15px 26px; border-radius: 3px;
+  text-decoration: none; transition: background 0.2s; white-space: nowrap;
+}
+.cta-btn:hover { background: var(--light); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .body-grid { grid-template-columns: 1fr; }
+  .horizons-grid { grid-template-columns: repeat(2, 1fr); }
+  .metrics-row { grid-template-columns: 1fr; }
+  .thesis-inner { flex-direction: column; gap: 12px; }
+  .pillar-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="reveal">
+    <div class="pub-label">Strategic Memo &middot; AI Platform Strategy</div>
+    <h1 class="headline"><span class="line-one">The model is becoming table stakes.</span><br>The <em>harness</em> isn&rsquo;t built yet.</h1>
+    <div class="header-meta">
+      <div>August 2026</div>
+      <div><span>A product perspective</span>, prepared for Plaid by Vaibhav Gedigeri</div>
+      <div>7-section full memo</div>
+    </div>
+  </header>
+</div>
+
+<div class="thesis-strip reveal">
+  <div class="wrap thesis-inner">
+    <div class="thesis-label">Core argument</div>
+    <div class="thesis-sentence">The defensible moat in financial AI is no longer the smartest model. It is the harness that makes an agent survivable in production: evaluation, orchestration, state, and approval gates built for money, not just conversation.</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="metrics-section reveal">
+    <div class="row-label">Three numbers, one story: the industry has the model. It does not yet have the harness.</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-num">5 / 5</div>
+        <div class="metric-desc-label">networks now shipping agentic money moves</div>
+        <div class="metric-sowhat">Mastercard, Stripe, MX, Bud, and Plaid all made the identical pivot within roughly one quarter. The model stopped being a moat before most teams noticed.</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">1 in 5</div>
+        <div class="metric-desc-label">consumers trust an AI agent with their money</div>
+        <div class="metric-sowhat">Capability outran trust months ago. The binding constraint on agentic finance is a harness problem, not a model problem.</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">11 days</div>
+        <div class="metric-desc-label">a fintech reconciliation agent ran in a runaway loop before anyone caught it</div>
+        <div class="metric-sowhat">This is what happens without a turn controller and an approval gate. It already happened once, documented, in production.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="body-grid">
+    <div class="reveal">
+      <div class="panel-title">Competitive Landscape</div>
+      <table class="threat-table">
+        <thead>
+          <tr><th>Competitor</th><th>Threat</th><th>Urgency</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="co">Stripe</td>
+            <td class="risk">Link now lets autonomous agents spend on a user&rsquo;s behalf; Radar is a standalone cross-platform AI-fraud layer. Owns the agent-takes-action problem directly.</td>
+            <td><div class="urg-cell"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e05a3a"/></svg><span class="urg-label">High</span></div></td>
+          </tr>
+          <tr>
+            <td class="co">Mastercard</td>
+            <td class="risk">Large Tabular Model trained on payment transactions at network scale, positioned as a general insights engine across fraud, loyalty, and portfolio work.</td>
+            <td><div class="urg-cell"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#c9a84c" stroke-width="3" stroke-dasharray="42.4 14.1" stroke-linecap="round" transform="rotate(-90 12 12)"/></svg><span class="urg-label">Rising</span></div></td>
+          </tr>
+          <tr>
+            <td class="co">MX</td>
+            <td class="risk">White-labeled conversational assistant embedded directly inside banks, able to initiate actions like opening accounts. Goes bank-direct.</td>
+            <td><div class="urg-cell"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#c9a84c" stroke-width="3" stroke-dasharray="42.4 14.1" stroke-linecap="round" transform="rotate(-90 12 12)"/></svg><span class="urg-label">Rising</span></div></td>
+          </tr>
+          <tr>
+            <td class="co">Bud</td>
+            <td class="risk">Live agentic capability already moving money autonomously between accounts to avoid fees and capture interest. Small scale, real proof point.</td>
+            <td><div class="urg-cell"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#c9a84c" stroke-width="3" stroke-dasharray="42.4 14.1" stroke-linecap="round" transform="rotate(-90 12 12)"/></svg><span class="urg-label">Rising</span></div></td>
+          </tr>
+          <tr>
+            <td class="co">Yodlee</td>
+            <td class="risk">Deep enterprise distribution across 1,300+ institutions. Incumbency risk, not innovation speed. Thinner public AI motion than peers.</td>
+            <td><div class="urg-cell"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#7a8a94" stroke-width="2.5"/></svg><span class="urg-label">Steady</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rollup-panel">
+        <div class="panel-title">The Data &amp; Intelligence Layer, Rolled Up</div>
+        <div class="rollup-intro">Plaid's own engineering blog already frames the embedding layer as shared infrastructure: build the representation once, adapt it lightly per use case, and let improvements propagate automatically. The rollup below is that same architecture, extended one layer further.</div>
+        <table class="threat-table">
+          <thead><tr><th>Layer</th><th>What it is</th><th>Plaid instantiation</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="co">Representation</td>
+              <td class="risk">Self-supervised embeddings, trained once on network-scale data</td>
+              <td class="risk">Transaction (Apr 2026) + sequential (Jun 2026) foundation models</td>
+            </tr>
+            <tr>
+              <td class="co">Applied Integration</td>
+              <td class="risk">Domain models adapted lightly from the shared backbone, not retrained from scratch</td>
+              <td class="risk">LendScore, Trust Index 3, Cash Advance Index, Guaranteed Payments</td>
+            </tr>
+            <tr>
+              <td class="co">Outcome</td>
+              <td class="risk">What a developer or a consumer actually experiences downstream</td>
+              <td class="risk">Faster approvals, fewer false declines, guaranteed settlement</td>
+            </tr>
+            <tr>
+              <td class="co">Next, per Plaid</td>
+              <td class="risk">New event types feeding the same backbone: balance, account connection, identity and product usage</td>
+              <td class="risk">Stated directly in the sequential model's own roadmap</td>
+            </tr>
+            <tr>
+              <td class="co">Governed by</td>
+              <td class="risk">The harness at left, extended with each new event type instead of rebuilt per type</td>
+              <td class="risk">Evals, orchestration, approval gates</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="rollup-so-what"><strong>So what:</strong> Plaid's own words are that improvements to the representation "propagate automatically" to every downstream product. That is a compounding advantage only if problems propagate no faster than fixes. The harness is what keeps the compounding pointed the right way as the vocabulary grows.</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="panel-title">The Harness, Condensed</div>
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <div class="pillar-num">01</div>
+          <div class="pillar-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#0A85EA" stroke-width="1.6"/><path d="M7 9h10M7 13h6" stroke="#0A85EA" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <div class="pillar-title">Configuration &amp; Control</div>
+          <div class="pillar-desc">Prompt, tools, and stop conditions. Governs what an agent is allowed to do.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">02</div>
+          <div class="pillar-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="2.5" stroke="#0A85EA" stroke-width="1.6"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6" stroke="#0A85EA" stroke-width="1.6"/></svg></div>
+          <div class="pillar-title">Context &amp; Memory</div>
+          <div class="pillar-desc">Window management and state tracking. Governs what an agent knows right now.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">03</div>
+          <div class="pillar-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="16" height="12" rx="1.5" stroke="#0A85EA" stroke-width="1.6"/><path d="M8 8V6a4 4 0 018 0v2" stroke="#0A85EA" stroke-width="1.6"/></svg></div>
+          <div class="pillar-title">Execution Safety</div>
+          <div class="pillar-desc">Sandboxing and output validation. Governs how an action or answer is constrained.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">04</div>
+          <div class="pillar-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5c-5 0-8 5-8 7s3 7 8 7 8-5 8-7-3-7-8-7z" stroke="#0A85EA" stroke-width="1.6"/><circle cx="12" cy="12" r="2.5" stroke="#0A85EA" stroke-width="1.6"/></svg></div>
+          <div class="pillar-title">Trust &amp; Oversight</div>
+          <div class="pillar-desc">Telemetry and approval gates. Governs what is observable and what needs a human.</div>
+        </div>
+      </div>
+
+      <div class="panel-title">Strategic Imperatives</div>
+      <div class="imperatives-list">
+        <div class="imperative-row">
+          <div class="imp-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#0A85EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#0A85EA" stroke-width="1.4"/></svg></div>
+          <div>
+            <div class="imp-tag">EVL</div>
+            <div class="imp-title">Evaluation before expansion</div>
+            <div class="imp-desc">Gate every new model surface behind domain-grounded evals before it ships, not after.</div>
+          </div>
+        </div>
+        <div class="imperative-row">
+          <div class="imp-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" stroke="#0A85EA" stroke-width="1.6"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke="#0A85EA" stroke-width="1.6"/></svg></div>
+          <div>
+            <div class="imp-tag">HIL</div>
+            <div class="imp-title">Approval gates on anything that moves money</div>
+            <div class="imp-desc">No autonomous action executes without a defined human checkpoint until trust is earned.</div>
+          </div>
+        </div>
+        <div class="imperative-row">
+          <div class="imp-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="#0A85EA" stroke-width="1.6"/><path d="M8 12h8M8 16h5" stroke="#0A85EA" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <div>
+            <div class="imp-tag">REG</div>
+            <div class="imp-title">Build the audit trail ahead of the rule</div>
+            <div class="imp-desc">Section 1033 is unresolved. An auditable harness makes Plaid ready regardless of which way it lands.</div>
+          </div>
+        </div>
+        <div class="imperative-row">
+          <div class="imp-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="2.2" stroke="#0A85EA" stroke-width="1.6"/><circle cx="18" cy="6" r="2.2" stroke="#0A85EA" stroke-width="1.6"/><circle cx="18" cy="18" r="2.2" stroke="#0A85EA" stroke-width="1.6"/><path d="M8 11l8-4M8 13l8 4" stroke="#0A85EA" stroke-width="1.6"/></svg></div>
+          <div>
+            <div class="imp-tag">NET</div>
+            <div class="imp-title">Telemetry as network effect</div>
+            <div class="imp-desc">Every approved or rejected action becomes proprietary training signal a model-only competitor cannot buy.</div>
+          </div>
+        </div>
+        <div class="imperative-row">
+          <div class="imp-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="2.5" stroke="#0A85EA" stroke-width="1.6"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6" stroke="#0A85EA" stroke-width="1.6"/><path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6" stroke="#0A85EA" stroke-width="1.6"/></svg></div>
+          <div>
+            <div class="imp-tag">CTX</div>
+            <div class="imp-title">Govern the vocabulary as it grows</div>
+            <div class="imp-desc">Balance, connection, and identity events are next on Plaid's own roadmap. Extend the harness with each new event type, not after it ships.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="horizons-section reveal">
+    <div class="horizons-eyebrow">Future Horizons</div>
+    <div class="horizons-title">Five ways the advantage compounds from here</div>
+    <div class="horizons-grid">
+      <div class="h-card">
+        <div class="h-num">H-01</div>
+        <span class="h-emoji">&#128279;</span>
+        <div class="h-title">Agentic banking matures</div>
+        <div class="h-desc">MCP servers on both sides of the table turn connectivity into agent-to-agent infrastructure.</div>
+      </div>
+      <div class="h-card">
+        <div class="h-num">H-02</div>
+        <span class="h-emoji">&#9878;&#65039;</span>
+        <div class="h-title">Regulatory branch points</div>
+        <div class="h-desc">Three plausible outcomes for Section 1033. A strong harness derisks Plaid under all three.</div>
+      </div>
+      <div class="h-card">
+        <div class="h-num">H-03</div>
+        <span class="h-emoji">&#127974;</span>
+        <div class="h-title">Disintermediation, reframed</div>
+        <div class="h-desc">MX embeds directly in banks. The answer is becoming the trust layer banks license, not just the pipe.</div>
+      </div>
+      <div class="h-card">
+        <div class="h-num">H-04</div>
+        <span class="h-emoji">&#128260;</span>
+        <div class="h-title">The data flywheel compounds</div>
+        <div class="h-desc">Telemetry and the shared representation layer reinforce each other. No model-only competitor can buy either one.</div>
+      </div>
+      <div class="h-card">
+        <div class="h-num">H-05</div>
+        <span class="h-emoji">&#128176;</span>
+        <div class="h-title">Stablecoin convergence</div>
+        <div class="h-desc">Open USD and agent-native settlement expand what counts as financial data the harness is built to govern.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="reveal">
+    <div class="footer-left">
+      <div class="closing">Five sections of evidence. One question worth the next ninety days.</div>
+      <p>Strategic framing, current-state audit, the harness thesis, competitive landscape, platform architecture, future horizons, and a staged recommendation, all grounded in public reporting through August 2026.</p>
+    </div>
+    <a href="plaid_memo_full.html" class="cta-btn">Read the full memo &rarr;</a>
+  </footer>
+
+</div>
+
+<script>
+document.addEventListener('scroll', function() {
+  document.querySelectorAll('.reveal').forEach(function(el) {
+    if (el.getBoundingClientRect().top < window.innerHeight - 60) {
+      el.classList.add('visible');
+    }
+  });
+}, { passive: true });
+window.dispatchEvent(new Event('scroll'));
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.reveal').forEach(function(el) {
+    if (el.getBoundingClientRect().top < window.innerHeight - 60) {
+      el.classList.add('visible');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
